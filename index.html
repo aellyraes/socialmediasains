@@ -44,7 +44,20 @@ body {
   padding:clamp(13px,2.3vw,28px) 0;
   border-bottom:1px solid var(--line);
 }
-.masthead img { display:block;width:clamp(43px,5vw,62px);height:clamp(49px,5.8vw,72px);object-fit:contain }
+.masthead-logo {
+  display:grid;
+  place-items:center;
+  flex:none;
+  padding:6px 11px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+}
+.masthead-logo img {
+  display:block;
+  width:clamp(49px,5vw,64px);
+  height:auto;
+}
 .masthead p {
   margin:0;
   max-width:60%;
@@ -244,7 +257,7 @@ body {
 }
 .visit:hover { background:#701126 }
 .visit:focus-visible { outline:3px solid #74142a;outline-offset:3px }
-.footer { padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem }
+.footer { padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;text-align:center }
 @media (max-width:1050px) {
   .preview-details { grid-template-columns:1fr;justify-items:start;align-content:start;min-height:148px }
 }
@@ -271,7 +284,7 @@ body {
 <body>
 <div class="site">
   <header class="masthead">
-    <img src="image/logo.png" alt="SAINS">
+    <div class="masthead-logo"><img src="image/logo.png" alt="SAINS"></div>
     <p>Digital Partners For Life</p>
   </header>
   <main class="content">
