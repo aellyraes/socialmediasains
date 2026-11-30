@@ -224,47 +224,16 @@ body {
   font-weight:650;
   overflow-wrap:anywhere;
 }
-.preview-banner {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:clamp(92px,13vw,165px);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
-  padding:14px;
-  background:var(--banner);
-  color:#fff;
-  font-size:clamp(1.24rem,2.5vw,2.2rem);
-  font-weight:820;
-  letter-spacing:-.035em;
-  line-height:1.1;
+.channel-embed { background:#fff }
+.channel-embed iframe {
+  display:block;
+  width:100%;
+  height:clamp(410px,64vh,580px);
+  border:0;
 }
-.preview-banner::after {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:200px;
-  height:200px;
-  right:-63px;
-  bottom:-158px;
-  border:1px solid #ffffff43;
-  border-radius:50%;
-  box-shadow:0 0 0 20px #ffffff1c,0 0 0 42px #ffffff14,0 0 0 65px #ffffff0e;
-}
-.preview-banner img {
-  width:clamp(45px,5vw,70px);
-  height:clamp(47px,5.3vw,73px);
-  padding:6px;
-  border-radius:12px;
-  background:#fff7f9;
-  object-fit:contain;
-}
-.preview-banner i { font-size:1.23em }
-.website { --banner:linear-gradient(118deg,#79142e,#b12a46) }
-.facebook { --banner:linear-gradient(118deg,#134384,#2069b7) }
-.instagram-feed { container-type:inline-size;background:#fff }
+.facebook .channel-embed iframe { max-width:500px;height:520px;margin-inline:auto }
+.linkedin .channel-embed iframe { height:540px }
+.instagram-feed { container-type:inline-size }
 .instagram-feed iframe {
   display:block;
   width:100%;
@@ -272,8 +241,6 @@ body {
   height:calc(220px + 66.67cqi);
   border:0;
 }
-.linkedin { --banner:linear-gradient(118deg,#12394e,#19658f) }
-.careers { --banner:linear-gradient(118deg,#50264d,#834160) }
 .preview-details {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -357,7 +324,7 @@ body {
           <a class="channel" id="channel-website" href="https://www.sains.com.my/" target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-globe" aria-hidden="true"></i><span>SAINS Website</span>
           </a>
-          <a class="channel" id="channel-facebook" href="https://www.facebook.com/share/19bzchG1uj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <a class="channel" id="channel-facebook" href="https://www.facebook.com/sainsmy/" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span>
           </a>
           <a class="channel" id="channel-instagram" href="https://www.instagram.com/sains_my?stkn=MXAyYnI2M2VpYjhqdw==" target="_blank" rel="noopener noreferrer">
@@ -374,9 +341,8 @@ body {
           <div class="preview-bar">
             <i class="fa-solid fa-globe" aria-hidden="true"></i><span>sains.com.my</span>
           </div>
-          <div class="preview-banner">
-            <img src="image/logo.png" alt="SAINS">
-            <span>Digital Partners For Life</span>
+          <div class="channel-embed">
+            <iframe title="SAINS official website" data-src="https://www.sains.com.my/"></iframe>
           </div>
           <div class="preview-details">
             <div>
@@ -393,17 +359,16 @@ body {
           <div class="preview-bar">
             <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>facebook.com</span>
           </div>
-          <div class="preview-banner">
-            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-            <span>Facebook</span>
+          <div class="channel-embed">
+            <iframe title="SAINS Facebook timeline" data-src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fsainsmy%2F&amp;tabs=timeline&amp;height=520&amp;show_facepile=false&amp;adapt_container_width=true"></iframe>
           </div>
           <div class="preview-details">
             <div>
               <p class="channel-type">SAINS on Facebook</p>
               <h3>SAINS</h3>
-              <p class="description">Find announcements, event highlights and updates from SAINS.</p>
+              <p class="description">Browse the SAINS timeline for announcements and event highlights.</p>
             </div>
-            <a class="visit" href="https://www.facebook.com/share/19bzchG1uj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <a class="visit" href="https://www.facebook.com/sainsmy/" target="_blank" rel="noopener noreferrer">
               Open Facebook <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
           </div>
@@ -412,7 +377,7 @@ body {
           <div class="preview-bar">
             <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>instagram.com/sains_my</span>
           </div>
-          <div class="instagram-feed">
+          <div class="channel-embed instagram-feed">
             <iframe title="Public posts from SAINS on Instagram"
               data-src="https://www.instagram.com/sains_my/embed/"></iframe>
           </div>
@@ -431,15 +396,14 @@ body {
           <div class="preview-bar">
             <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>linkedin.com/company/sainsmy</span>
           </div>
-          <div class="preview-banner">
-            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-            <span>LinkedIn</span>
+          <div class="channel-embed">
+            <iframe title="Featured SAINS post on LinkedIn" data-src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7442087959811530752"></iframe>
           </div>
           <div class="preview-details">
             <div>
               <p class="channel-type">SAINS on LinkedIn</p>
               <h3>SAINS</h3>
-              <p class="description">Follow SAINS for company news and professional updates.</p>
+              <p class="description">See a featured SAINS update. Visit LinkedIn for more company posts.</p>
             </div>
             <a class="visit" href="https://www.linkedin.com/company/sainsmy/" target="_blank" rel="noopener noreferrer">
               Open LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
@@ -450,9 +414,8 @@ body {
           <div class="preview-bar">
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>jobs.sains.com.my</span>
           </div>
-          <div class="preview-banner">
-            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-            <span>Careers</span>
+          <div class="channel-embed">
+            <iframe title="Jobs at SAINS careers portal" data-src="https://jobs.sains.com.my/"></iframe>
           </div>
           <div class="preview-details">
             <div>
@@ -484,7 +447,11 @@ function showPreview(activeChannel) {
     if (active) {
       const embed = panel.querySelector('iframe[data-src]');
       if (embed) {
-        embed.src = embed.dataset.src;
+        const source = new URL(embed.dataset.src);
+        if (channel.id === 'channel-facebook') {
+          source.searchParams.set('width', Math.min(500, Math.max(180, embed.clientWidth)));
+        }
+        embed.src = source.href;
         embed.removeAttribute('data-src');
       }
     }
