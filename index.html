@@ -182,7 +182,7 @@ body {
   letter-spacing:-.042em;
   text-wrap:balance;
 }
-.channels { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px }
+.channels { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px }
 .channel {
   display:flex;
   flex-direction:column;
@@ -266,6 +266,7 @@ body {
 .facebook { --banner:linear-gradient(118deg,#134384,#2069b7) }
 .instagram { --banner:linear-gradient(118deg,#643289,#a03065 66%,#a64732) }
 .linkedin { --banner:linear-gradient(118deg,#12394e,#19658f) }
+.careers { --banner:linear-gradient(118deg,#50264d,#834160) }
 .preview-details {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
@@ -313,7 +314,7 @@ body {
 @media (max-width:520px) {
   .explore { padding:13px }
   .channel { min-height:52px }
-  .channels { gap:5px }
+  .channels { grid-template-columns:repeat(3,minmax(0,1fr));gap:5px }
   .preview-details { min-height:0 }
   .visit { justify-self:stretch }
 }
@@ -357,6 +358,9 @@ body {
           </a>
           <a class="channel" id="channel-linkedin" href="https://www.linkedin.com/company/sainsmy/" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span>
+          </a>
+          <a class="channel" id="channel-careers" href="https://jobs.sains.com.my/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Careers</span>
           </a>
       </div>
         <section class="preview website" id="preview-website" aria-labelledby="channel-website">
@@ -432,6 +436,25 @@ body {
             </div>
             <a class="visit" href="https://www.linkedin.com/company/sainsmy/" target="_blank" rel="noopener noreferrer">
               Open LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+        <section class="preview careers" id="preview-careers" aria-labelledby="channel-careers" hidden>
+          <div class="preview-bar">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>jobs.sains.com.my</span>
+          </div>
+          <div class="preview-banner">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <span>Careers</span>
+          </div>
+          <div class="preview-details">
+            <div>
+              <p class="channel-type">Official careers portal</p>
+              <h3>Careers at SAINS</h3>
+              <p class="description">Explore job openings and internship opportunities at SAINS.</p>
+            </div>
+            <a class="visit" href="https://jobs.sains.com.my/" target="_blank" rel="noopener noreferrer">
+              Visit Careers <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             </a>
           </div>
         </section>
