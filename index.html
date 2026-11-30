@@ -224,6 +224,37 @@ body {
   font-weight:650;
   overflow-wrap:anywhere;
 }
+.preview-banner {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:clamp(92px,13vw,165px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  padding:14px;
+  background:var(--banner);
+  color:#fff;
+  font-size:clamp(1.24rem,2.5vw,2.2rem);
+  font-weight:820;
+  letter-spacing:-.035em;
+  line-height:1.1;
+}
+.preview-banner::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:200px;
+  height:200px;
+  right:-63px;
+  bottom:-158px;
+  border:1px solid #ffffff43;
+  border-radius:50%;
+  box-shadow:0 0 0 20px #ffffff1c,0 0 0 42px #ffffff14,0 0 0 65px #ffffff0e;
+}
+.preview-banner i { font-size:1.23em }
+.careers { --banner:linear-gradient(118deg,#50264d,#834160) }
 .channel-embed { background:#fff }
 .website-snapshot { display:block;width:100%;height:auto }
 .channel-embed iframe {
@@ -416,8 +447,9 @@ body {
           <div class="preview-bar">
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>jobs.sains.com.my</span>
           </div>
-          <div class="channel-embed">
-            <iframe title="Jobs at SAINS careers portal" data-src="https://jobs.sains.com.my/"></iframe>
+          <div class="preview-banner">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <span>Careers</span>
           </div>
           <div class="preview-details">
             <div>
