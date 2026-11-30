@@ -264,7 +264,14 @@ body {
 .preview-banner i { font-size:1.23em }
 .website { --banner:linear-gradient(118deg,#79142e,#b12a46) }
 .facebook { --banner:linear-gradient(118deg,#134384,#2069b7) }
-.instagram { --banner:linear-gradient(118deg,#643289,#a03065 66%,#a64732) }
+.instagram-feed { container-type:inline-size;background:#fff }
+.instagram-feed iframe {
+  display:block;
+  width:100%;
+  height:460px;
+  height:calc(220px + 66.67cqi);
+  border:0;
+}
 .linkedin { --banner:linear-gradient(118deg,#12394e,#19658f) }
 .careers { --banner:linear-gradient(118deg,#50264d,#834160) }
 .preview-details {
@@ -405,9 +412,9 @@ body {
           <div class="preview-bar">
             <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>instagram.com/sains_my</span>
           </div>
-          <div class="preview-banner">
-            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-            <span>Instagram</span>
+          <div class="instagram-feed">
+            <iframe title="Public posts from SAINS on Instagram"
+              data-src="https://www.instagram.com/sains_my/embed/"></iframe>
           </div>
           <div class="preview-details">
             <div>
@@ -472,7 +479,15 @@ function showPreview(activeChannel) {
     const active = channel === activeChannel;
     channel.setAttribute('aria-selected', String(active));
     channel.tabIndex = active ? 0 : -1;
-    document.getElementById(channel.getAttribute('aria-controls')).hidden = !active;
+    const panel = document.getElementById(channel.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    if (active) {
+      const embed = panel.querySelector('iframe[data-src]');
+      if (embed) {
+        embed.src = embed.dataset.src;
+        embed.removeAttribute('data-src');
+      }
+    }
   }
 }
 
