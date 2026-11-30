@@ -21,44 +21,31 @@
 body {
   margin:0;
   min-width:0;
-  color:var(--ink);
+  color:#fff1f4;
   font-family:Inter,Arial,sans-serif;
   background:
-    radial-gradient(ellipse at 0 35%,#ffe4eb 0,transparent 49%),
-    radial-gradient(ellipse at 98% 5%,#ffe8d8 0,transparent 40%),
-    #fff8f6;
+    radial-gradient(ellipse at 90% 21%,#94172e 0,transparent 54%),
+    radial-gradient(ellipse at 20% 92%,#591124 0,transparent 53%),
+    linear-gradient(145deg,#170810 0%,#2f0a18 60%,#470c1c 100%);
+  background-attachment:fixed;
 }
 .tech-background {
   position:fixed;
   inset:0;
   pointer-events:none;
-  background:
-    linear-gradient(to right, #8d183210 1px, transparent 1px),
-    linear-gradient(to bottom, #8d183210 1px, transparent 1px);
-  background-size:44px 44px;
+  background-image:
+    linear-gradient(to right, #ff9eb71b 1px, transparent 1px),
+    linear-gradient(to bottom, #ff9eb71b 1px, transparent 1px),
+    linear-gradient(to right, #ff9eb70d 1px, transparent 1px),
+    linear-gradient(to bottom, #ff9eb70d 1px, transparent 1px);
+  background-size:144px 144px,144px 144px,36px 36px,36px 36px;
 }
-.tech-background::before, .tech-background::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  mask-image:radial-gradient(ellipse at 78% 32%, #000, transparent 88%);
+.tech-background canvas {
+  display:block;
+  width:100%;
+  height:100%;
+  opacity:.87;
 }
-.tech-background::before {
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='264' viewBox='0 0 264 264'%3E%3Cpath d='M0 44h88l44 44h88m-176 88h44l44-44h44m44 88h-44l-44-44' fill='none' stroke='%238d1832' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");
-}
-.tech-background::after {
-  background:
-    radial-gradient(circle at 88px 44px, #8d183275 0 2px, transparent 3px),
-    radial-gradient(circle at 220px 88px, #8d183275 0 2px, transparent 3px),
-    radial-gradient(circle at 44px 176px, #b04d3d75 0 2px, transparent 3px),
-    radial-gradient(circle at 176px 132px, #b04d3d75 0 2px, transparent 3px);
-  background-size:264px 264px;
-  opacity:.55;
-}
-@media (prefers-reduced-motion:no-preference) {
-  .tech-background::after { animation:signal-glow 5s ease-in-out 3 alternate }
-}
-@keyframes signal-glow { from { opacity:.55 } to { opacity:1 } }
 .site {
   position:relative;
   width:min(100% - clamp(32px,8vw,144px),1360px);
@@ -290,6 +277,19 @@ body {
 .visit:hover { background:#701126 }
 .visit:focus-visible { outline:3px solid #74142a;outline-offset:3px }
 .footer { padding:15px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;text-align:center }
+.masthead,.footer { border-color:#f4b8c744 }
+.masthead p,.intro h1 span,.spay h2 { color:#ffb4c5 }
+.intro>p,.spay p,.footer { color:#ffe1e9 }
+.intro h1,.intro>p { text-shadow:0 2px 12px #270812 }
+.spay { background:#3a1324ec;border-color:#f387a45c }
+.spay>i { color:#ffd0dc;background:#752744 }
+.explore {
+  border:1px solid #ffa6be65;
+  background:
+    radial-gradient(ellipse at 110% -30%,#9b2848 0,transparent 63%),
+    linear-gradient(145deg,#220d1a,#380f24 78%,#49152b);
+  box-shadow:0 22px 60px #14050db0,0 0 25px #f64d7821;
+}
 @media (max-width:1050px) {
   .preview-details { grid-template-columns:1fr;justify-items:start;align-content:start;min-height:148px }
 }
@@ -314,7 +314,7 @@ body {
 </style>
 </head>
 <body>
-<div class="tech-background" aria-hidden="true"></div>
+<div class="tech-background" aria-hidden="true"><canvas></canvas></div>
 <div class="site">
   <header class="masthead">
     <div class="masthead-logo"><img src="image/logo.png" alt="SAINS"></div>
@@ -476,6 +476,93 @@ tabList.addEventListener('keydown', event => {
 });
 
 showPreview(channels[0]);
+
+const network = document.querySelector('.tech-background canvas');
+const context = network.getContext('2d');
+if (context) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame;
+  let width;
+  let height;
+  let points;
+
+  function drawNetwork(elapsed) {
+    context.clearRect(0, 0, width, height);
+    const positions = points.map(point => ({
+      x: point.x + Math.cos(point.phase + elapsed / 1250) * 12,
+      y: point.y + Math.sin(point.phase + elapsed / 1450) * 12
+    }));
+
+    for (const [index, point] of positions.entries()) {
+      for (let next = index + 1; next < positions.length; next++) {
+        const neighbour = positions[next];
+        const distance = Math.hypot(point.x - neighbour.x, point.y - neighbour.y);
+        if (distance >= 145) continue;
+        context.beginPath();
+        context.moveTo(point.x, point.y);
+        context.lineTo(neighbour.x, neighbour.y);
+        context.strokeStyle = 'rgba(255, 117, 154, ' + ((1 - distance / 145) * .66) + ')';
+        context.lineWidth = 1.15;
+        context.stroke();
+      }
+    }
+
+    for (const [index, point] of positions.entries()) {
+      const highlighted = index % 6 === 0;
+      if (highlighted) {
+        const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, 13);
+        glow.addColorStop(0, 'rgba(255, 79, 134, .68)');
+        glow.addColorStop(1, 'rgba(255, 79, 134, 0)');
+        context.fillStyle = glow;
+        context.fillRect(point.x - 13, point.y - 13, 26, 26);
+      }
+      context.beginPath();
+      context.arc(point.x, point.y, highlighted ? 2.35 : 1.3, 0, Math.PI * 2);
+      context.fillStyle = highlighted ? '#ffc1d1' : '#f18ba778';
+      context.fill();
+    }
+  }
+
+  function sizeNetwork() {
+    width = network.clientWidth;
+    height = network.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    network.width = Math.round(width * scale);
+    network.height = Math.round(height * scale);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const spacing = Math.max(82, Math.sqrt(width * height / 135));
+    points = [];
+    for (let y = 28; y < height + 20; y += spacing) {
+      for (let x = 18; x < width + 20; x += spacing) {
+        points.push({
+          x: x + (Math.random() - .5) * spacing * .72,
+          y: y + (Math.random() - .5) * spacing * .72,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    drawNetwork(0);
+  }
+
+  function startNetwork() {
+    cancelAnimationFrame(frame);
+    sizeNetwork();
+    if (reducedMotion.matches) return;
+    const start = performance.now();
+    function animate(now) {
+      const elapsed = Math.min(now - start, 4900);
+      drawNetwork(elapsed);
+      if (elapsed < 4900) frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  addEventListener('resize', startNetwork);
+  reducedMotion.addEventListener('change', startNetwork);
+  startNetwork();
+}
+
 
 </script>
 </body>
