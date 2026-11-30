@@ -28,7 +28,39 @@ body {
     radial-gradient(ellipse at 98% 5%,#ffe8d8 0,transparent 40%),
     #fff8f6;
 }
+.tech-background {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(to right, #8d183210 1px, transparent 1px),
+    linear-gradient(to bottom, #8d183210 1px, transparent 1px);
+  background-size:44px 44px;
+}
+.tech-background::before, .tech-background::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  mask-image:radial-gradient(ellipse at 78% 32%, #000, transparent 88%);
+}
+.tech-background::before {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='264' viewBox='0 0 264 264'%3E%3Cpath d='M0 44h88l44 44h88m-176 88h44l44-44h44m44 88h-44l-44-44' fill='none' stroke='%238d1832' stroke-opacity='.2' stroke-width='1'/%3E%3C/svg%3E");
+}
+.tech-background::after {
+  background:
+    radial-gradient(circle at 88px 44px, #8d183275 0 2px, transparent 3px),
+    radial-gradient(circle at 220px 88px, #8d183275 0 2px, transparent 3px),
+    radial-gradient(circle at 44px 176px, #b04d3d75 0 2px, transparent 3px),
+    radial-gradient(circle at 176px 132px, #b04d3d75 0 2px, transparent 3px);
+  background-size:264px 264px;
+  opacity:.55;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tech-background::after { animation:signal-glow 5s ease-in-out 3 alternate }
+}
+@keyframes signal-glow { from { opacity:.55 } to { opacity:1 } }
 .site {
+  position:relative;
   width:min(100% - clamp(32px,8vw,144px),1360px);
   min-height:100vh;
   min-height:100svh;
@@ -282,6 +314,7 @@ body {
 </style>
 </head>
 <body>
+<div class="tech-background" aria-hidden="true"></div>
 <div class="site">
   <header class="masthead">
     <div class="masthead-logo"><img src="image/logo.png" alt="SAINS"></div>
