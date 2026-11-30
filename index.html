@@ -3,67 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAINS - Connect With Us</title>
+<title>SAINS | Connect With Us</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
-body{overflow:hidden;font-family:Inter,Arial,sans-serif;background:#3b0000}
-.page{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 15%,rgba(255,70,70,.20),transparent 30%),linear-gradient(135deg,#3b0000 0%,#800000 50%,#ad000d 100%);color:#fff}
-.tech-grid{position:absolute;inset:-60px;z-index:0;pointer-events:none;background-size:50px 50px;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);animation:gridMove 45s linear infinite}
+:root{color-scheme:dark;--ink:#281719;--muted:#65575a;--cream:#fff8f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;font-family:Inter,Arial,sans-serif;color:white;background:radial-gradient(ellipse at 87% 13%,#a81b2990,transparent 47%),linear-gradient(133deg,#28080d,#510913 58%,#770f1c)}
+.tech-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:50px 50px;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);animation:gridMove 45s linear infinite}
 @keyframes gridMove{0%{background-position:0 0}100%{background-position:50px 50px}}
-#aiCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.content{position:relative;z-index:5;width:min(760px,92vw);height:100vh;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 0}
-.logoBox{display:flex;align-items:center;justify-content:center;margin-bottom:clamp(12px,2vh,22px)}
-.logoBox img{width:clamp(100px,12vw,150px);max-height:90px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,255,255,.18))}
-.title{margin:0;text-align:center;font-size:clamp(24px,3.4vw,44px);line-height:1.1;font-weight:900;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 18px rgba(255,70,70,.30)}
-.subtitle{margin:9px 0 0;color:#ffe0e0;text-align:center;font-size:clamp(13px,1.5vw,20px);font-weight:600}
-.socialButtons{width:100%;max-width:650px;margin-top:clamp(25px,4vh,42px);display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,2vw,20px)}
-.socialButton{position:relative;overflow:hidden;min-height:clamp(82px,10vh,112px);padding:16px 22px;display:flex;align-items:center;justify-content:center;gap:16px;border:2px solid #ff3344;border-radius:16px;background:#fff;color:#800000;text-decoration:none;font-size:clamp(16px,1.7vw,22px);font-weight:800;box-shadow:0 6px 0 rgba(30,0,0,.85),0 0 15px rgba(255,51,68,.30);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.socialButton::before{content:'';position:absolute;top:-50%;left:-60%;width:210%;height:200%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.60),transparent);transform:rotate(45deg) translateY(-100%);transition:transform .8s ease}
-.socialButton:hover::before,.socialButton:focus::before,.socialButton.selected::before{transform:rotate(45deg) translateY(100%)}
-.socialButton:hover,.socialButton:focus,.socialButton.selected{outline:none;transform:translateY(-4px) scale(1.015);box-shadow:0 9px 0 rgba(30,0,0,.9),0 0 30px rgba(255,100,100,.70)}
-.socialButton i{position:relative;z-index:2;font-size:clamp(30px,3.5vw,46px)}
-.socialButton span{position:relative;z-index:2}
-.footer{position:absolute;bottom:18px;left:0;right:0;z-index:5;text-align:center;color:rgba(255,255,255,.70);font-size:clamp(10px,1vw,13px);letter-spacing:.08em}
-@media(max-width:600px){.content{width:90vw}.socialButtons{grid-template-columns:1fr;max-width:500px}.socialButton{min-height:70px}.footer{bottom:10px}}
-@media(max-height:650px){.content{padding-top:15px;padding-bottom:30px}.logoBox{margin-bottom:7px}.logoBox img{width:90px;max-height:65px}.title{font-size:clamp(20px,3vw,32px)}.socialButtons{margin-top:18px;gap:10px}.socialButton{min-height:58px;padding:10px 16px}.socialButton i{font-size:28px}}
+#aiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+.site{position:relative;z-index:2;width:min(1240px,100% - 96px);min-height:100vh;min-height:100svh;margin:auto;display:flex;flex-direction:column}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0;border-bottom:1px solid #ffffff30}
+.masthead img{width:116px;height:52px;object-fit:contain;object-position:left center}
+.masthead p{margin:0;color:#ffddda;font-weight:600;font-size:.9rem;text-align:right}
+.content{flex:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,90px);align-items:center;padding:clamp(36px,6vh,90px) 0}
+.intro h1{margin:0 0 22px;font-size:clamp(2.25rem,4.3vw,4.5rem);line-height:1.04;letter-spacing:-.055em}
+.intro>p{margin:0;max-width:37ch;color:#ffe8e5;font-size:clamp(1rem,1.35vw,1.16rem);line-height:1.7}
+.spay{display:flex;gap:14px;align-items:flex-start;margin-top:27px;padding:17px 19px;border:1px solid #ffffff36;border-radius:15px;background:#ffffff0d;max-width:445px}
+.spay i{padding-top:3px;color:#ffb9b2}
+.spay h2{font-size:1rem;margin:0 0 5px}
+.spay p{margin:0;font-size:.9rem;line-height:1.55;color:#ffe8e5}
+.explore h2{font-size:clamp(1.5rem,2.5vw,2rem);letter-spacing:-.035em;margin:0 0 14px}
+.channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.channel{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 5px;border:1px solid #ffffff45;border-radius:10px;background:#ffffff0d;color:white;text-decoration:none;font-size:.82rem;font-weight:700;text-align:center}
+.channel:hover{background:#ffffff24}
+.channel[aria-selected="true"]{background:var(--cream);color:#7c1220;border-color:var(--cream)}
+:focus-visible{outline:3px solid #ffd781;outline-offset:4px}
+.preview{border:1px solid #ffffff62;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--ink);box-shadow:0 18px 40px #17000560}
+.preview-bar{min-height:42px;display:flex;align-items:center;gap:10px;padding:9px 17px;background:#f3e9e7;color:#534549;font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+.preview-banner{height:clamp(100px,19vh,175px);display:flex;align-items:center;justify-content:center;gap:18px;padding:16px;color:#fff;font-size:clamp(1.2rem,2.4vw,2.15rem);font-weight:800;letter-spacing:-.03em;background:var(--banner)}
+.preview-banner img{width:clamp(65px,8vw,110px);max-height:65px;object-fit:contain}
+.preview-banner i{font-size:1.45em}
+.website{--banner:linear-gradient(125deg,#45040c,#a41729)}
+.facebook{--banner:linear-gradient(125deg,#093571,#1d62b7)}
+.instagram{--banner:linear-gradient(125deg,#572070,#a42a56 67%,#a9442c)}
+.linkedin{--banner:linear-gradient(125deg,#103044,#145e8b)}
+.preview-details{min-height:145px;padding:19px;display:flex;gap:15px;align-items:center;justify-content:space-between}
+.channel-type{color:#8a2430;font-size:.76rem;font-weight:750;margin:0 0 6px}
+.preview h3{font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.2;margin:0}
+.description{color:var(--muted);font-size:.86rem;line-height:1.5;margin:7px 0 0}
+.visit{display:inline-flex;align-items:center;gap:9px;flex:none;background:#831827;color:white;text-decoration:none;border-radius:8px;padding:12px;font-size:.78rem;font-weight:750;min-height:44px}
+.visit:hover{background:#a02335}
+.visit:focus-visible{outline-color:#831827}
+.footer{padding:18px 0;border-top:1px solid #ffffff30;color:#ffddda;font-size:.75rem}
+@media(max-width:980px){.site{width:min(900px,100% - 56px)}.content{gap:30px}.preview-details{align-items:flex-start;flex-direction:column}.channel{flex-direction:column;gap:5px}}
+@media(max-width:740px){.site{width:min(550px,100% - 36px)}.masthead{padding:17px 0}.masthead img{width:91px;height:44px}.masthead p{font-size:.75rem}.content{grid-template-columns:1fr;padding:31px 0;gap:31px}.intro h1{margin-bottom:14px}.spay{margin-top:18px}.preview-details{min-height:0}.channel{font-size:.74rem}.footer{padding:15px 0}}
+@media(prefers-reduced-motion:reduce){.tech-grid{animation:none}}
 </style>
 </head>
 <body>
-<div class="page">
-<div class="tech-grid"></div>
-<canvas id="aiCanvas"></canvas>
-<main class="content">
-<div class="logoBox"><img src="image/logo.png" alt="SAINS Logo"></div>
-<h1 class="title">CONNECT WITH SAINS</h1>
-<p class="subtitle">Digital Partners For Life</p>
-<div class="socialButtons">
-<a class="socialButton" href="https://www.facebook.com/share/19bzchG1uj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-index="0"><i class="fa-brands fa-facebook-f"></i><span>Facebook</span></a>
-<a class="socialButton" href="https://www.instagram.com/sains_my?stkn=MXAyYnI2M2VpYjhqdw==" target="_blank" rel="noopener noreferrer" data-index="1"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
-<a class="socialButton" href="https://www.sains.com.my/" target="_blank" rel="noopener noreferrer" data-index="2"><i class="fa-solid fa-globe"></i><span>SAINS Website</span></a>
-<a class="socialButton" href="https://play.kahoot.it/v2/?quizId=99dc5319-1ef3-4898-8102-185fcff0c91b&hostId=c0a16641-a811-4513-95ad-75fc15c5309b" target="_blank" rel="noopener noreferrer" data-index="3"><i class="fa-solid fa-gamepad"></i><span>Play Game</span></a>
-</div>
-</main>
-<div class="footer">SARAWAK INFORMATION SYSTEMS SDN. BHD. (SAINS)</div>
+<div class="tech-grid" aria-hidden="true"></div>
+<canvas id="aiCanvas" aria-hidden="true"></canvas>
+<div class="site">
+  <header class="masthead">
+    <img src="image/logo.png" alt="SAINS">
+    <p>Digital Partners For Life</p>
+  </header>
+  <main class="content">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">About SAINS</h1>
+      <p>Sarawak Information Systems Sdn. Bhd. (SAINS) is a Sarawak Government-owned technology company that develops IT systems and digital services for government agencies, businesses and communities.</p>
+      <div class="spay">
+        <i class="fa-solid fa-wallet" aria-hidden="true"></i>
+        <div>
+          <h2>S PAY GLOBAL</h2>
+          <p>Sarawak’s digital wallet is operated by SiliconNet Technologies Sdn. Bhd., a subsidiary of SAINS.</p>
+        </div>
+      </div>
+    </section>
+    <section class="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Connect with SAINS</h2>
+      <div class="channels" aria-label="SAINS online channels">
+          <a class="channel" id="channel-website" href="https://www.sains.com.my/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i><span>SAINS Website</span>
+          </a>
+          <a class="channel" id="channel-facebook" href="https://www.facebook.com/share/19bzchG1uj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>Facebook</span>
+          </a>
+          <a class="channel" id="channel-instagram" href="https://www.instagram.com/sains_my?stkn=MXAyYnI2M2VpYjhqdw==" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span>
+          </a>
+          <a class="channel" id="channel-linkedin" href="https://www.linkedin.com/company/sainsmy/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span>
+          </a>
+      </div>
+        <section class="preview website" id="preview-website" aria-labelledby="channel-website">
+          <div class="preview-bar">
+            <i class="fa-solid fa-globe" aria-hidden="true"></i><span>sains.com.my</span>
+          </div>
+          <div class="preview-banner">
+            <img src="image/logo.png" alt="SAINS">
+            <span>Digital Partners For Life</span>
+          </div>
+          <div class="preview-details">
+            <div>
+              <p class="channel-type">Official website</p>
+              <h3>Sarawak Information Systems</h3>
+              <p class="description">Explore SAINS solutions, corporate information and news.</p>
+            </div>
+            <a class="visit" href="https://www.sains.com.my/" target="_blank" rel="noopener noreferrer">
+              Visit SAINS Website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+        <section class="preview facebook" id="preview-facebook" aria-labelledby="channel-facebook" hidden>
+          <div class="preview-bar">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i><span>facebook.com</span>
+          </div>
+          <div class="preview-banner">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            <span>Facebook</span>
+          </div>
+          <div class="preview-details">
+            <div>
+              <p class="channel-type">SAINS on Facebook</p>
+              <h3>SAINS</h3>
+              <p class="description">Find announcements, event highlights and updates from SAINS.</p>
+            </div>
+            <a class="visit" href="https://www.facebook.com/share/19bzchG1uj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+              Open Facebook <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+        <section class="preview instagram" id="preview-instagram" aria-labelledby="channel-instagram" hidden>
+          <div class="preview-bar">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i><span>instagram.com/sains_my</span>
+          </div>
+          <div class="preview-banner">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <span>Instagram</span>
+          </div>
+          <div class="preview-details">
+            <div>
+              <p class="channel-type">@sains_my</p>
+              <h3>SAINS</h3>
+              <p class="description">See photos, videos and moments from SAINS events.</p>
+            </div>
+            <a class="visit" href="https://www.instagram.com/sains_my?stkn=MXAyYnI2M2VpYjhqdw==" target="_blank" rel="noopener noreferrer">
+              Open Instagram <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+        <section class="preview linkedin" id="preview-linkedin" aria-labelledby="channel-linkedin" hidden>
+          <div class="preview-bar">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>linkedin.com/company/sainsmy</span>
+          </div>
+          <div class="preview-banner">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            <span>LinkedIn</span>
+          </div>
+          <div class="preview-details">
+            <div>
+              <p class="channel-type">SAINS on LinkedIn</p>
+              <h3>SAINS</h3>
+              <p class="description">Follow SAINS for company news and professional updates.</p>
+            </div>
+            <a class="visit" href="https://www.linkedin.com/company/sainsmy/" target="_blank" rel="noopener noreferrer">
+              Open LinkedIn <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+    </section>
+  </main>
+  <footer class="footer">Sarawak Information Systems Sdn. Bhd. (SAINS)</footer>
 </div>
 <script>
+const tabList = document.querySelector('.channels');
+const channels = [...tabList.querySelectorAll('.channel')];
+tabList.setAttribute('role', 'tablist');
+
+function showPreview(activeChannel) {
+  for (const channel of channels) {
+    const active = channel === activeChannel;
+    channel.setAttribute('aria-selected', String(active));
+    channel.tabIndex = active ? 0 : -1;
+    document.getElementById(channel.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+
+for (const channel of channels) {
+  const panelId = channel.id.replace('channel-', 'preview-');
+  channel.setAttribute('role', 'tab');
+  channel.setAttribute('aria-controls', panelId);
+  document.getElementById(panelId).setAttribute('role', 'tabpanel');
+  channel.addEventListener('click', event => {
+    event.preventDefault();
+    showPreview(channel);
+  });
+}
+
+tabList.addEventListener('keydown', event => {
+  const current = channels.indexOf(event.target);
+  if (current === -1) return;
+  const nextIndex = {
+    ArrowLeft: (current + channels.length - 1) % channels.length,
+    ArrowRight: (current + 1) % channels.length,
+    ArrowUp: (current + channels.length - 1) % channels.length,
+    ArrowDown: (current + 1) % channels.length,
+    Home: 0,
+    End: channels.length - 1
+  }[event.key];
+
+  if (nextIndex !== undefined) {
+    event.preventDefault();
+    showPreview(channels[nextIndex]);
+    channels[nextIndex].focus();
+  } else if (event.key === ' ') {
+    event.preventDefault();
+    event.target.click();
+  }
+});
+
+showPreview(channels[0]);
+
 const canvas=document.getElementById('aiCanvas'),ctx=canvas.getContext('2d');
 let nodes=[],w=0,h=0;
 function resize(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*d;canvas.height=h*d;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(d,0,0,d,0,0);nodes=[];const n=Math.max(24,Math.min(55,Math.floor(w/25)));for(let i=0;i<n;i++)nodes.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*2+1})}
 function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<nodes.length;i++){for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,dist=Math.hypot(dx,dy);if(dist<155){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle='rgba(255,120,120,'+((1-dist/155)*.25)+')';ctx.stroke()}}}nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<-10||n.x>w+10)n.vx*=-1;if(n.y<-10||n.y>h+10)n.vy*=-1;ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle='rgba(255,180,180,.65)';ctx.fill()});requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
-
-const buttons=[...document.querySelectorAll('.socialButton')];let selected=0;
-function select(){buttons.forEach((b,i)=>b.classList.toggle('selected',i===selected));buttons[selected].focus({preventScroll:true})}
-document.addEventListener('keydown',e=>{
-if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();selected=(selected+1)%buttons.length;select()}
-else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();selected=(selected-1+buttons.length)%buttons.length;select()}
-else if(e.key==='Enter'||e.key===' '){e.preventDefault();buttons[selected].click()}
-});
-select();
+addEventListener('resize',resize);resize();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();
 </script>
 </body>
 </html>
